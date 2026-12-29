@@ -18,15 +18,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Accept Android SDK Licenses
+        shell: bash
         run: |
-          for i in {1..20}; do echo y; done | sdkmanager --licenses
+          yes | sdkmanager --licenses
 
       - name: Install Android SDK
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
